@@ -1,0 +1,18 @@
+<%= form_with model: article, id: "article_form", class: "article-form" do |f| %>
+  <% if article.errors.any? %>
+    <div class="form-errors">
+      <% article.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-row">
+    <%= f.url_field :url,
+          placeholder: "https://example.com/article",
+          autofocus: true,
+          autocomplete: "off",
+          class: "url-input" %>
+    <%= f.submit "追加", class: "submit-button" %>
+  </div>
+<% end %>
