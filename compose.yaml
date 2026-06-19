@@ -1,0 +1,36 @@
+# 開発用 Docker Compose 構成。
+#
+#   docker compose up      # 初回は bundle install と DB 準備が走る
+#   open http://localhost:3100
+#
+# ホスト側を汚さないための方針:
+#   - gem はコンテナ内の named volume(bundle) に隔離。ローカルへは入れない。
+#   - ホストポートは 3100。別プロジェクトが使う 3000 と競合しないようにずらしている。
+#   - プロジェクト名 memento で他の compose プロジェクトと分離する。
+
+name: memento
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    # 起動のたびに gem 差分の取り込みと DB 準備を行ってから server を立ち上げる。
+    command: >
+      bash -c "bundle check || bundle install &&
+               ./bin/rails db:prepare &&
+               rm -f tmp/pids/server.pid &&
+               ./bin/rails server -b 0.0.0.0"
+    volumes:
+      - .:/rails                 # ソースをマウント（ホストの編集が即反映）
+      - bundle:/usr/local/bundle # gem はコンテナ内に隔離してホストを汚さない
+    ports:
+      - "3100:3000"
+    environment:
+      RAILS_ENV: development
+      # development.sqlite3 は config/database.yml の通り storage/ 配下に作られる
+    stdin_open: true             # binding.irb / debug 用
+    tty: true
+
+volumes:
+  bundle:

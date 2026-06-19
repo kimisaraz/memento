@@ -1,0 +1,20 @@
+# 開発用 Dockerfile。本番用ビルドは ./Dockerfile を参照すること。
+# gem はイメージに焼かず compose の named volume に入れるため、ここでは
+# システムパッケージの導入までを行う。
+
+# .ruby-version と一致させること
+ARG RUBY_VERSION=3.4.9
+FROM docker.io/library/ruby:$RUBY_VERSION
+
+# sqlite3 等のネイティブ拡張ビルドと Active Storage(libvips) に必要なパッケージ
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential git libsqlite3-dev libvips pkg-config && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /rails
+
+# gem の格納先（compose 側で named volume をマウントしてホストと分離する）
+ENV BUNDLE_PATH=/usr/local/bundle
+
+EXPOSE 3000
