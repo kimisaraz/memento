@@ -1,11 +1,13 @@
 <% content_for :title, "memento — あとで読む" %>
 
-<main class="container">
-  <header class="app-header">
+<header class="app-bar">
+  <div class="app-bar__inner">
     <h1>memento</h1>
     <p class="tagline">あとで読む記事</p>
-  </header>
+  </div>
+</header>
 
+<main class="container">
   <%= render "articles/form", article: @article %>
 
   <ul id="articles" class="article-list">
@@ -13,6 +15,6 @@
   </ul>
 
   <p id="empty-state" class="empty">
-    まだ記事がありません。上の入力欄に URL を貼って追加してください。
+    まだ記事がありません。<br>上の入力欄に URL を貼って追加してください。
   </p>
 </main>

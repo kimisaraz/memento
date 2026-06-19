@@ -1,10 +1,13 @@
-<li id="<%= dom_id(article) %>" class="article">
+<li id="<%= dom_id(article) %>" class="article"
+    data-controller="swipe"
+    data-swipe-threshold-value="80"
+    data-action="pointerdown->swipe#start pointermove->swipe#move pointerup->swipe#end pointercancel->swipe#end">
   <div class="article-body">
     <%= link_to article.title.presence || article.url, article.url,
           target: "_blank", rel: "noopener noreferrer", class: "article-title" %>
     <span class="article-host"><%= article.host %></span>
   </div>
-  <%= button_to "削除", article_path(article),
+  <%= button_to "×", article_path(article),
         method: :delete, class: "delete-button",
-        form: { data: { turbo_confirm: "削除しますか？" } } %>
+        form: { data: { swipe_target: "form" } }, "aria-label": "削除" %>
 </li>
