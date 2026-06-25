@@ -7,7 +7,9 @@ class Article < ApplicationRecord
 
   # 表示用のホスト名（例: example.com）
   def host
-    WebPage.new(url).host
+    URI.parse(url).host || url
+  rescue URI::InvalidURIError
+    url
   end
 
   private
