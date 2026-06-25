@@ -1,6 +1,6 @@
 class ArticlesController < ApplicationController
   def index
-    @articles = Article.recent
+    @articles = Article.active.recent
     @article = Article.new
   end
 
@@ -28,8 +28,8 @@ class ArticlesController < ApplicationController
 
   def destroy
     @article = Article.find(params[:id])
-    @article.destroy
-    # destroy.turbo_stream.erb が応答する
+    @article.soft_delete
+    # destroy.turbo_stream.erb が応答する（一覧からは remove で消える）
   end
 
   private

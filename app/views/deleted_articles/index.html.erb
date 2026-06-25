@@ -1,0 +1,29 @@
+<% content_for :title, "削除した記事 — memento" %>
+
+<header class="app-bar">
+  <div class="app-bar__inner">
+    <div>
+      <h1>削除した記事</h1>
+      <p class="tagline">ゴミ箱</p>
+    </div>
+    <%= link_to "← 一覧へ", root_path, class: "nav-link" %>
+  </div>
+</header>
+
+<main class="container">
+  <ul class="article-list">
+    <% @articles.each do |article| %>
+      <li class="article">
+        <div class="article-body">
+          <%= link_to article.title.presence || article.url, article.url,
+                target: "_blank", rel: "noopener noreferrer", class: "article-title" %>
+          <span class="article-host"><%= article.host %></span>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if @articles.empty? %>
+    <p class="empty">削除した記事はありません。</p>
+  <% end %>
+</main>

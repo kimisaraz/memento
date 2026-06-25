@@ -2,8 +2,11 @@
 
 <header class="app-bar">
   <div class="app-bar__inner">
-    <h1>memento</h1>
-    <p class="tagline">あとで読む記事</p>
+    <div>
+      <h1>memento</h1>
+      <p class="tagline">あとで読む記事</p>
+    </div>
+    <%= link_to "削除した記事", deleted_articles_path, class: "nav-link" %>
   </div>
 </header>
 
