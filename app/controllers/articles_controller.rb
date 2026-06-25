@@ -23,6 +23,22 @@ class ArticlesController < ApplicationController
     end
   end
 
+  # タイトルのインライン編集（Turbo Frame 内で表示↔フォームを切り替える）
+  def edit
+    @article = Article.find(params[:id])
+  end
+
+  def update
+    @article = Article.find(params[:id])
+
+    if @article.update(article_params)
+      # 表示用パーシャル（turbo_frame を含む）を返すと、その frame だけが差し替わる
+      render @article
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   def destroy
     @article = Article.find(params[:id])
     @article.destroy
@@ -36,6 +52,6 @@ class ArticlesController < ApplicationController
   private
 
   def article_params
-    params.require(:article).permit(:url)
+    params.require(:article).permit(:url, :title)
   end
 end

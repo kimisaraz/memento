@@ -1,0 +1,11 @@
+<%# _article と同じ frame id にすることで、表示していた枠の中身がこのフォームに差し替わる %>
+<%= turbo_frame_tag dom_id(@article, :inline), class: "article-body" do %>
+  <%= form_with model: @article, class: "edit-form" do |f| %>
+    <%= f.text_field :title, class: "edit-input", autofocus: true,
+          autocomplete: "off", placeholder: "タイトル" %>
+    <div class="edit-actions">
+      <%= f.submit "保存", class: "edit-save" %>
+      <%= link_to "やめる", root_path, class: "edit-cancel" %>
+    </div>
+  <% end %>
+<% end %>

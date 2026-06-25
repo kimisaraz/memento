@@ -151,6 +151,7 @@ body {
 }
 
 .article-body {
+  flex: 1; /* 記事本文の枠を横いっぱいに広げる（編集フォームの幅もこれに従う） */
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -170,9 +171,69 @@ body {
   overflow: hidden;
 }
 
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .article-host {
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+/* インライン編集（Turbo Frame）の起動リンク */
+.edit-link {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.edit-link:active {
+  color: var(--accent);
+}
+
+/* インライン編集フォーム（Turbo Frame 内に差し替わる） */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.edit-save {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.edit-cancel {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
 }
 
 /* 削除ボタンはスワイプがメイン手段なので控えめに（小さな × ） */

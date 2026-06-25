@@ -2,11 +2,15 @@
     data-controller="swipe"
     data-swipe-threshold-value="80"
     data-action="pointerdown->swipe#start pointermove->swipe#move pointerup->swipe#end pointercancel->swipe#end">
-  <div class="article-body">
+  <%# このフレーム内だけが、表示↔編集フォームに切り替わる（Turbo Frame） %>
+  <%= turbo_frame_tag dom_id(article, :inline), class: "article-body" do %>
     <%= link_to article.title.presence || article.url, article.url,
           target: "_blank", rel: "noopener noreferrer", class: "article-title" %>
-    <span class="article-host"><%= article.host %></span>
-  </div>
+    <div class="article-meta">
+      <span class="article-host"><%= article.host %></span>
+      <%= link_to "編集", edit_article_path(article), class: "edit-link" %>
+    </div>
+  <% end %>
   <%= button_to "×", article_path(article),
         method: :delete, class: "delete-button",
         form: { data: { swipe_target: "form" } }, "aria-label": "削除" %>
